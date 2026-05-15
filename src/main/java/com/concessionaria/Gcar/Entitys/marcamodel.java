@@ -2,6 +2,8 @@ package com.concessionaria.Gcar.Entitys;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,9 +29,11 @@ public class marcamodel {
     private String nome;
     private String pais_origem;
     private int qnt_veiculos, qnt_vendidos;
-    @OneToMany(mappedBy = "marcam")// uma marca pode ter muitos modelos
+    @OneToMany(mappedBy = "marca")// uma marca pode ter muitos modelos
+    @JsonIgnore
     private List <modelomodel> modelo;
-    @OneToMany(mappedBy = "marcav")
+    @OneToMany(mappedBy = "marca")
+    @JsonIgnore
     private List <veiculosmodel> veiculo;
 
 }

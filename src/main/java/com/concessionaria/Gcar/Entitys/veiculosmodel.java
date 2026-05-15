@@ -44,10 +44,10 @@ public class veiculosmodel {
     @Enumerated(EnumType.STRING)
     private enumdirecao direcao;
     @ManyToOne
-    @JoinColumn(name = "marca_fk")
-    private marcamodel marcav;
+    @JoinColumn(name = "id_marca")
+    private marcamodel marca;
     @ManyToOne
-    @JoinColumn(name = "modelo_fk")
-    private modelomodel modelov;
+    @JoinColumn(name = "id_modelo")
+    private modelomodel modelo;
 
 }

@@ -2,6 +2,8 @@ package com.concessionaria.Gcar.Entitys;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -26,10 +28,12 @@ public class modelomodel {
     @Id//tranforma o atributo em um id tabela
     @GeneratedValue(strategy = GenerationType.IDENTITY)//gera automaticamente o id
     private long id;
+    private String nome;
     @ManyToOne// um modelos podem ter uma unica marca
-    @JoinColumn(name = "marca_fk")
-    private marcamodel marcam;
-    @OneToMany(mappedBy = "modelov")
+    @JoinColumn(name = "id_marca")
+    private marcamodel marca;
+    @OneToMany(mappedBy = "modelo")
+    @JsonIgnore
     private List<veiculosmodel> veiculo;
 
 }
